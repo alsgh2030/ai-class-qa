@@ -1,0 +1,36 @@
+# Python / Node / local environment
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.vscode/
+node_modules/
+dist/
+*.log
+*.local
+
+# 학습용 모델 가중치, 개인 업로드 자료
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.gguf
+backend/uploads/
+.cache/
+rag_ui_test_sample.txt
+
+# 기존 수업용 이미지 분류 프로젝트 자료 (RAG와 별개)
+backend/ai_model.py
+backend/db.py
+backend/main.py
+backend/models.py
+backend/routers/predict.py
+backend/requirements.txt
+backend/Dockerfile.backend
+frontend/Dockerfile.frontend
+frontend/package-lock.json
+/docker-compose.yml
+/package.json
+/package-lock.json
