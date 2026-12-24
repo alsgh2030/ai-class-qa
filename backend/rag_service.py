@@ -1,5 +1,6 @@
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
+from langchain_core.documents import Document
 
 # GPU 사용 가능 여부 확인
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -21,7 +22,7 @@ def load_model():
         loaded_tokenizer = AutoTokenizer.from_pretrained(model_id)
         loaded_model = AutoModelForCausalLM.from_pretrained(
             model_id,
-            torch_dtype=dtype
+            dtype=dtype
         ).to(device)
 
         # 추론 모드 설정
@@ -31,3 +32,20 @@ def load_model():
         model = loaded_model
 
     return tokenizer, model
+
+def load_txt(file_content, filename):
+    # bytes = 업로드된 파일의 원본 데이터
+    # decode = bytes를 문자열로 변환
+    text = file_content.decode('utf-8-sig')
+
+    # 공백뿐인 문서는 제외
+    if not text.strip():
+        raise ValueError('문서에 텍스트가 없습니다.')
+
+    # Document = 본문과 출처 정보를 함께 저장
+    docs = [Document(
+        page_content=text,
+        metadata={'source': filename}
+    )]
+
+    return docs
