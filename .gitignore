@@ -20,17 +20,3 @@ dist/
 backend/uploads/
 .cache/
 rag_ui_test_sample.txt
-
-# 기존 수업용 이미지 분류 프로젝트 자료 (RAG와 별개)
-backend/ai_model.py
-backend/db.py
-backend/main.py
-backend/models.py
-backend/routers/predict.py
-backend/requirements.txt
-backend/Dockerfile.backend
-frontend/Dockerfile.frontend
-frontend/package-lock.json
-/docker-compose.yml
-/package.json
-/package-lock.json

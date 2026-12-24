@@ -1,0 +1,33 @@
+import torch
+from transformers import AutoTokenizer, AutoModelForCausalLM
+
+# GPU 사용 가능 여부 확인
+device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+
+model_id = 'Qwen/Qwen2.5-1.5B-Instruct'
+
+# 모델과 토크나이저는 최초 요청 시 불러옴
+tokenizer = None
+model = None
+
+
+def load_model():
+    global tokenizer, model
+
+    if model is None:
+        # GPU = float16, CPU = float32
+        dtype = torch.float16 if device.type == 'cuda' else torch.float32
+
+        loaded_tokenizer = AutoTokenizer.from_pretrained(model_id)
+        loaded_model = AutoModelForCausalLM.from_pretrained(
+            model_id,
+            torch_dtype=dtype
+        ).to(device)
+
+        # 추론 모드 설정
+        loaded_model.eval()
+
+        tokenizer = loaded_tokenizer
+        model = loaded_model
+
+    return tokenizer, model
