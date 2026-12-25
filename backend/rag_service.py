@@ -91,3 +91,15 @@ def split_documents(docs):
     chunks = splitter.split_documents(docs)
 
     return chunks
+
+def prepare_documents(chunks):
+    embedding_docs = []
+
+    # search_documents = 검색 대상 문서임을 표시
+    for chunk in chunks:
+        embedding_docs.append(Document(
+            page_content='search_document: ' + chunk.page_content,
+            metadata=chunk.metadata.copy()
+        ))
+
+    return embedding_docs
