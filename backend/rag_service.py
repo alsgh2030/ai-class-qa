@@ -1,6 +1,8 @@
 import torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
 from langchain_core.documents import Document
+from io import BytesIO
+from pypdf import PdfReader
 
 # GPU 사용 가능 여부 확인
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -47,5 +49,31 @@ def load_txt(file_content, filename):
         page_content=text,
         metadata={'source': filename}
     )]
+
+    return docs
+
+def load_pdf(file_content, filename):
+    # BytesIO = 파일의 bytes를 읽을 수 있는 파일 객체로 변환
+    reader = PdfReader(BytesIO(file_content))
+    docs = []
+
+    # PDF 페이지 페이지 번호는 1부터 시작
+    for page_number, page in enumerate(reader.pages, start=1):
+        # extract_text = 페이지에서 텍스트 추출
+        text = page.extract_text() or ''
+
+        # 텍스트가 없는 페이지는 제외
+        if text.strip():
+            docs.append(Document(
+                page_content=text,
+                metadata={
+                    'source': filename,
+                    'page': page_number
+                }
+            ))
+
+    # 이미지로만 구성된 PDF 등은 OCR이 필요함
+    if not docs:
+        raise ValueError('PDF에서 읽을 수 있는 텍스트가 없습니다.')
 
     return docs
