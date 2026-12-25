@@ -3,6 +3,7 @@ from transformers import AutoTokenizer, AutoModelForCausalLM
 from langchain_core.documents import Document
 from io import BytesIO
 from pypdf import PdfReader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # GPU 사용 가능 여부 확인
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -77,3 +78,16 @@ def load_pdf(file_content, filename):
         raise ValueError('PDF에서 읽을 수 있는 텍스트가 없습니다.')
 
     return docs
+
+def split_documents(docs):
+    # chunk_size = 청크당 최대 500자
+    # chunk_overlap = 청크 사이 최대 80자 중복
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=500,
+        chunk_overlap=80
+    )
+
+    # Document의 본문을 분할하고 출처 정보 유지
+    chunks = splitter.split_documents(docs)
+
+    return chunks
