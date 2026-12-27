@@ -4,6 +4,7 @@ from langchain_core.documents import Document
 from io import BytesIO
 from pypdf import PdfReader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_ollama import OllamaEmbeddings
 
 # GPU 사용 가능 여부 확인
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -103,3 +104,11 @@ def prepare_documents(chunks):
         ))
 
     return embedding_docs
+
+def load_embeddings():
+    # 임베딩 = 텍스트를 의미가 담긴 숫자 벡터로 변환
+    embeddings = OllamaEmbeddings(
+        model='nomic-embed-text'
+    )
+
+    return embeddings
