@@ -5,6 +5,8 @@ from io import BytesIO
 from pypdf import PdfReader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_ollama import OllamaEmbeddings
+from langchain_chroma import Chroma
+from uuid import uuid4
 
 # GPU 사용 가능 여부 확인
 device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -112,3 +114,21 @@ def load_embeddings():
     )
 
     return embeddings
+
+def create_vectorstore(embedding_docs):
+    if not embedding_docs:
+        raise ValueError('저장할 문서가 없습니다.')
+
+    embeddings = load_embeddings()
+
+    # UUID = 업로드별로 고유한 컬렉션 이름 생성
+    collection_name = 'rag_' + uuid4().hex
+
+    # 문서 임베딩 및 벡터 DB 저장
+    db = Chroma.from_documents(
+        documents=embedding_docs,
+        embedding=embeddings,
+        collection_name=collection_name
+    )
+
+    return db
