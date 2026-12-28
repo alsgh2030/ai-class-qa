@@ -196,3 +196,16 @@ def generate_tokens(inputs, model):
         )
 
     return outputs
+
+def decode_answer(inputs, outputs, tokenizer):
+    # 입력 토큰의 길이
+    input_length = inputs['input_ids'].shape[1]
+
+    # 새로 생성된 답변 토큰만 추출
+    answer_tokens = outputs[0][input_length:]
+
+    # 토큰 번호를 문자열로 변환
+    return tokenizer.decode(
+        answer_tokens,
+        skip_special_tokens=True
+    )
