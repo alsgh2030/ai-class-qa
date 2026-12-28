@@ -132,3 +132,21 @@ def create_vectorstore(embedding_docs):
     )
 
     return db
+
+def search_context(question, db, k=2):
+    # 검색에 사용할 질문이라는 표시
+    search_question = 'search_query: ' + question
+
+    # 질문과 유사한 문서 검색
+    results = db.similarity_search_with_score(
+        search_question,
+        k=k
+    )
+
+    context = ''
+
+    for i, (doc, score) in enumerate(results, start=1):
+        content = doc.page_content.replace('search_document: ', '', 1)
+        context += f'[{i}] {content}\n\n'
+
+    return context, results
