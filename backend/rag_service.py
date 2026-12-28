@@ -164,3 +164,23 @@ def make_messages(question, context):
 '''
 
     return [{'role': 'user', 'content': prompt}]
+
+def tokenize_messages(messages, tokenizer):
+    # Qwen 대화 형식의 문자열로 변환
+    text = tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True
+    )
+
+    # 문자열을 토큰 번호와 텐서로 변환
+    inputs = tokenizer(
+        text,
+        return_tensors='pt',
+        add_special_tokens=False
+    )
+
+    # 모델과 같은 장치로 이동
+    inputs = inputs.to(device)
+
+    return inputs
