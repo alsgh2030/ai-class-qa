@@ -240,3 +240,14 @@ def ask_rag(question, db, k=2):
         'answer': answer,
         'sources': sources
     }
+
+def load_document(file_content, filename):
+    # 파일 확장자 확인
+    filename_lower = filename.lower()
+
+    if filename_lower.endswith('.txt'):
+        return load_txt(file_content, filename)
+    elif filename_lower.endswith('.pdf'):
+        return load_pdf(file_content, filename)
+    else:
+        raise ValueError('TXT 또는 PDF 파일만 지원합니다.')
