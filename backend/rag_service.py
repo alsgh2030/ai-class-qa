@@ -209,3 +209,34 @@ def decode_answer(inputs, outputs, tokenizer):
         answer_tokens,
         skip_special_tokens=True
     )
+
+def ask_rag(question, db, k=2):
+    # 관련 문서 검색
+    context, results = search_context(question, db, k=k)
+
+    if not results:
+        return {
+            'answer': '자료에 근거가 부족합니다.',
+            'sources': []
+        }
+
+    # Qwen 답변 생성
+    tokenizer, model = load_model()
+    messages = make_messages(question, context)
+    inputs = tokenize_messages(messages, tokenizer)
+    outputs = generate_tokens(inputs, model)
+    answer = decode_answer(inputs, outputs, tokenizer)
+
+    # 검색된 문서의 출처 정보 저장
+    sources = []
+    for doc, distance in results:
+        sources.append({
+            'source': doc.metadata.get('source'),
+            'page': doc.metadata.get('page'),
+            'distance': float(distance)
+        })
+
+    return {
+        'answer': answer,
+        'sources': sources
+    }
