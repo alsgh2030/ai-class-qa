@@ -184,3 +184,15 @@ def tokenize_messages(messages, tokenizer):
     inputs = inputs.to(device)
 
     return inputs
+
+def generate_tokens(inputs, model):
+    # 추론 중 기울기 계산 생략
+    with torch.no_grad():
+        outputs = model.generate(
+            input_ids=inputs['input_ids'],
+            attention_mask=inputs['attention_mask'],
+            max_new_tokens=200,
+            do_sample=False
+        )
+
+    return outputs
