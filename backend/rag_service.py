@@ -150,3 +150,17 @@ def search_context(question, db, k=2):
         context += f'[{i}] {content}\n\n'
 
     return context, results
+
+def make_messages(question, context):
+    prompt = f'''
+아래 참고 자료에 있는 내용만 사용하여 답하세요.
+자료에 답이 없으면 근거가 부족하다고 답하세요.
+한국어로 2~3문장으로 답하세요.
+
+참고 자료:
+{context}
+
+질문: {question}
+'''
+
+    return [{'role': 'user', 'content': prompt}]
