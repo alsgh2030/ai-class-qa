@@ -75,7 +75,7 @@ ai-class-qa/
 
 ## 실행 방법
 
-Windows PowerShell 기준입니다. Python 3.10, Node.js 및 Ollama가 필요합니다. 처음 Qwen을 로드할 때 모델 파일을 받기 위한 인터넷 연결과 충분한 디스크 공간이 필요합니다.
+Windows PowerShell 기준입니다. Python 3.10, Node.js 및 Ollama가 필요합니다 (검증 환경: Python 3.10.22, Node.js 24.21.0). 처음 Qwen을 로드할 때 모델 파일을 받기 위한 인터넷 연결과 충분한 디스크 공간이 필요합니다.
 
 ### 1. 프로젝트 준비
 
@@ -96,7 +96,7 @@ python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/
 python -m pip install -r backend/requirements-rag.txt
 ```
 
-CUDA가 없는 환경에서는 [PyTorch 설치 안내](https://pytorch.org/get-started/locally/)에 따라 CPU용 빌드를 사용합니다. 코드는 CUDA 사용 가능 여부에 따라 GPU 또는 CPU를 선택합니다.
+CUDA가 없는 환경에서는 [PyTorch 설치 안내](https://pytorch.org/get-started/locally/)에 따라 CPU용 빌드를 사용합니다. 코드는 CUDA 사용 가능 여부에 따라 GPU(FP16) 또는 CPU(FP32)를 선택합니다.
 
 ### 2. Ollama 준비
 
@@ -190,7 +190,7 @@ npm run dev
 
 - 현재 PDF는 텍스트 추출만 지원하며 이미지로 된 스캔 PDF에는 OCR이 필요합니다.
 - 벡터 저장소와 문서 ID는 서버 프로세스의 메모리에 유지됩니다. 서버를 재시작하면 문서를 다시 등록해야 합니다.
-- 검색 거리는 검색 순위의 지표이며 답변의 신뢰도나 정답 확률이 아닙니다.
+- 검색 거리는 작을수록 검색상 가까운 후보를 뜻하며, 답변의 신뢰도나 정답 확률 또는 실제 인용을 보장하지 않습니다.
 - 사전학습 모델과 문서 기반 프롬프트를 사용하지만, 근거 없는 답변 발생을 완전히 방지할 수는 없습니다. 한국어 검색·생성 평가 및 근거 부족 처리 개선이 후속 과제입니다.
 - 로컬 개발용 MVP로, 인증·영구 저장·다중 사용자 운영·공개 배포는 범위에 포함하지 않았습니다.
 
