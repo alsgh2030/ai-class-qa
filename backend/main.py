@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from uuid import uuid4
 from httpx import TimeoutException
 from pypdf.errors import PdfReadError
+from pydantic import BaseModel
 from .rag_service import (
     load_document,
     split_documents,
@@ -21,6 +22,11 @@ app.add_middleware(
 )
 
 vectorstores = {}
+
+
+class QuestionRequest(BaseModel):
+    document_id: str
+    question: str
 
 
 @app.get("/")
@@ -67,3 +73,21 @@ def upload_documents(files: list[UploadFile] = File(...)):
         "files": len(files),
         "chunks": len(chunks),
     }
+
+
+@app.post("/rag/ask")
+def ask_question(request: QuestionRequest):
+    question = request.question.strip()
+
+    if not question:
+        raise HTTPException(400, "질문을 입력하세요.")
+
+    db = vectorstores.get(request.document_id)
+
+    if db is None:
+        raise HTTPException(404, "등록된 자료를 찾을 수 없습니다.")
+
+    try:
+        return ask_rag(question, db)
+    except (ConnectionError, TimeoutException) as error:
+        raise HTTPException(503, "Ollama 서버에 연결할 수 없습니다.") from error
